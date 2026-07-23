@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: agentic-url-shortener
+  datasource:
+    url: jdbc:h2:file:./data/shortener;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+shortener:
+  ratelimit:
+    capacity: 20
+    refill-tokens: 20
+    refill-period-millis: 1000
+
+orchestrator:
+  audit-log-path: ./data/audit-log.jsonl
+  max-retries: 3
+  retry-backoff-millis: 250

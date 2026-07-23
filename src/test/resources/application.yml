@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb-${random.uuid};DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+orchestrator:
+  audit-log-path: ./target/test-data/audit-log.jsonl
+  project-root: .
+
+shortener:
+  ratelimit:
+    capacity: 1000
+    refill-tokens: 1000
+    refill-period-millis: 1000
